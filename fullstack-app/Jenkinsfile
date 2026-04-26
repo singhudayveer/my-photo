@@ -1,0 +1,30 @@
+pipeline {
+    agent any
+
+    environment {
+        IMAGE = "fullstack-app"
+        CONTAINER = "fullstack-container"
+    }
+
+    stages {
+
+        stage('Clone') {
+            steps {
+                git 'https://github.com/singhudayveer/fullstack-app.git'
+            }
+        }
+
+        stage('Build Docker Image') {
+            steps {
+                sh 'docker build -t $IMAGE .'
+            }
+        }
+
+        stage('Deploy Container') {
+            steps {
+                sh 'docker rm -f $CONTAINER || true'
+                sh 'docker run -d -p 8086:5000 -p 3000:3000 --name $CONTAINER $IMAGE'
+            }
+        }
+    }
+}
