@@ -1,0 +1,15 @@
+pipeline{
+         agent any{
+                stages{
+                     stage ('Git Clone'){
+                           gitclone https://github.com/singhudayveer/uday.git
+                           }
+                      stage ('Maven Build'){
+                          echo 'mvn clean package'
+                           }
+                        stage('deploy'){
+                         echo 'Build now'
+                         }
+                        }
+                       }
+             }
